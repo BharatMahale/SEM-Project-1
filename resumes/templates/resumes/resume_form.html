@@ -1,0 +1,72 @@
+
+{% extends 'resumes/base.html' %}
+{% load static %}
+{% block title %}Create Resume{% endblock %}
+{% block content %}
+<h1 class="page-title">ATS-Friendly Resume Builder</h1>
+
+<form method="post" class="form">
+  {% csrf_token %}
+
+  <section class="card">
+    <h2>Basic Info</h2>
+    <div class="grid-2">
+      <div>{{ form.name.label_tag }} {{ form.name }}</div>
+      <div>{{ form.title.label_tag }} {{ form.title }}</div>
+      <div>{{ form.location.label_tag }} {{ form.location }}</div>
+      <div>{{ form.phone.label_tag }} {{ form.phone }}</div>
+      <div>{{ form.email.label_tag }} {{ form.email }}</div>
+      <div class="col-2">{{ form.objective.label_tag }} {{ form.objective }}</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Experience</h2>
+    {{ exp_fs.management_form }}
+    {% for f in exp_fs %}
+      <div class="fieldset">
+        <div class="grid-2">
+          <div>{{ f.company.label_tag }} {{ f.company }}</div>
+          <div>{{ f.role.label_tag }} {{ f.role }}</div>
+          <div>{{ f.start_year.label_tag }} {{ f.start_year }}</div>
+          <div>{{ f.end_year.label_tag }} {{ f.end_year }}</div>
+          <div class="col-2">{{ f.bullet1.label_tag }} {{ f.bullet1 }}</div>
+          <div class="col-2">{{ f.bullet2.label_tag }} {{ f.bullet2 }}</div>
+          <div class="col-2">{{ f.bullet3.label_tag }} {{ f.bullet3 }}</div>
+          <div class="col-2">{{ f.bullet4.label_tag }} {{ f.bullet4 }}</div>
+          <div class="col-2">{{ f.DELETE }} <label>Delete this entry</label></div>
+        </div>
+      </div>
+    {% endfor %}
+  </section>
+
+  <section class="card">
+    <h2>Education</h2>
+    {{ edu_fs.management_form }}
+    {% for f in edu_fs %}
+      <div class="fieldset">
+        <div class="grid-2">
+          <div>{{ f.institution.label_tag }} {{ f.institution }}</div>
+          <div>{{ f.degree.label_tag }} {{ f.degree }}</div>
+          <div>{{ f.major.label_tag }} {{ f.major }}</div>
+          <div>{{ f.minor.label_tag }} {{ f.minor }}</div>
+          <div>{{ f.year.label_tag }} {{ f.year }}</div>
+          <div class="col-2">{{ f.DELETE }} <label>Delete this entry</label></div>
+        </div>
+      </div>
+    {% endfor %}
+  </section>
+
+  <section class="card">
+    <h2>Skills</h2>
+    {{ skill_fs.management_form }}
+    <div class="grid-3">
+    {% for f in skill_fs %}
+      <div>{{ f.name.label_tag }} {{ f.name }} {{ f.DELETE }} <label>Delete</label></div>
+    {% endfor %}
+    </div>
+  </section>
+
+  <button class="btn" type="submit">Generate Resume</button>
+</form>
+{% endblock %}

@@ -1,0 +1,85 @@
+:root { 
+  --ink:#111; 
+  --muted:#555; 
+  --rule:#222; 
+}
+
+* { 
+  box-sizing: border-box; 
+}
+
+body { 
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; 
+  color: var(--ink); 
+  margin: 0; 
+}
+
+.container { 
+  max-width: 900px; 
+  margin: 24px auto; 
+  padding: 0 16px; 
+}
+
+.page-title { 
+  margin: 8px 0 16px; 
+}
+
+.form label { 
+  font-weight: 600; 
+  font-size: 14px; 
+}
+
+.form input, .form textarea { 
+  width: 100%; 
+  padding: 10px; 
+  border: 1px solid #ccc; 
+  border-radius: 8px; 
+}
+
+.form .card { 
+  background: #fff; 
+  border: 1px solid #e8e8e8; 
+  border-radius: 12px; 
+  padding: 16px; 
+  margin-bottom: 16px; 
+  box-shadow: 0 1px 2px rgba(0,0,0,.04); 
+}
+
+.form .fieldset { 
+  padding: 12px; 
+  border: 1px dashed #ddd; 
+  border-radius: 12px; 
+  margin-bottom: 12px; 
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+.col-2 { grid-column: span 2; }
+
+.btn { display:inline-block; padding:10px 16px; border-radius:12px; border:1px solid #333; text-decoration:none; font-weight:600; }
+.btn.print { margin-bottom: 12px; }
+
+
+.resume { background:#fff; border:1px solid #e6e6e6; padding: 28px; border-radius: 12px; }
+.resume-header { border-bottom: 2px solid var(--rule); padding-bottom: 8px; margin-bottom: 16px; }
+.name { font-size: 40px; line-height: 1; margin: 0; font-weight: 800; }
+.role { text-transform: uppercase; letter-spacing: .08em; margin-top: 6px; font-weight: 600; }
+.contact { color: var(--muted); margin-top: 6px; font-size: 14px; }
+
+section { margin-top: 18px; }
+section h2 { font-size: 16px; text-transform: none; border-bottom: 2px solid var(--rule); padding-bottom: 4px; margin: 0 0 8px; }
+.item { margin-bottom: 10px; }
+.row { display:flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.dates { color: var(--muted); font-size: 14px; }
+.muted { color: var(--muted); font-size: 14px; }
+ul { margin: 6px 0 0 18px; }
+ul.skills { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 4px 16px; list-style: disc inside; }
+ul.skills li { margin-left: 8px; }
+
+
+@media print {
+  .btn.print, .container > h1 { display: none; }
+  body { margin: 0; }
+  .container { max-width: 850px; padding: 0; }
+  .resume { border: none; }
+}
